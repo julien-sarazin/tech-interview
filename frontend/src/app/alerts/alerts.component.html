@@ -1,0 +1,119 @@
+<div class="alerts-container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <h1 class="page-title">
+            <mat-icon class="title-icon">notifications_active</mat-icon>
+            ECG Alert Management
+        </h1>
+        <p class="page-subtitle">Monitor and manage patient ECG alerts in real-time</p>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <mat-form-field appearance="outline" class="status-filter">
+            <mat-label>Filter by Status</mat-label>
+            <mat-select [(value)]="selectedStatus" (selectionChange)="onStatusFilter($event.value)">
+                <mat-option *ngFor="let option of statusOptions" [value]="option.value">
+                    {{ option.label }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="loadAlerts()" class="refresh-btn">
+            <mat-icon>refresh</mat-icon>
+            Refresh
+        </button>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div *ngIf="loading" class="loading-section">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading alerts...</p>
+    </div>
+
+    <!-- Alerts Grid -->
+    <div class="alerts-grid" *ngIf="!loading">
+        <div class="alert-card" *ngFor="let alert of alerts$ | async; trackBy: trackByAlertId"
+            [class.high-risk]="alert.isHighRisk">
+
+            <!-- Alert Header -->
+            <div class="alert-header">
+                <div class="patient-info">
+                    <h3 class="patient-name">{{ alert.patientName }}</h3>
+                    <span class="patient-id">ID: {{ alert.patientId }}</span>
+                </div>
+
+                <div class="alert-badges">
+                    <span class="severity-badge" [style.background-color]="getSeverityColor(alert.severity)"
+                        [style.color]="alert.severity === AlertSeverity.LOW ? '#333' : '#fff'">
+                        <mat-icon class="badge-icon">{{ getSeverityIcon(alert.severity) }}</mat-icon>
+                        {{ alert.severity | titlecase }}
+                    </span>
+
+                    <span class="status-badge" [style.background-color]="getStatusColor(alert.status)"
+                        [style.color]="'#fff'">
+                        <mat-icon class="badge-icon">{{ getStatusIcon(alert.status) }}</mat-icon>
+                        {{ alert.status | titlecase }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Alert Message -->
+            <div class="alert-message">
+                <mat-icon class="message-icon">monitor_heart</mat-icon>
+                <p>{{ alert.alertMessage }}</p>
+            </div>
+
+            <!-- Alert Details -->
+            <div class="alert-details">
+                <div class="detail-item">
+                    <mat-icon>schedule</mat-icon>
+                    <span>{{ alert.timeElapsed }}</span>
+                </div>
+
+                <div class="detail-item" *ngIf="alert.reviewedBy">
+                    <mat-icon>person</mat-icon>
+                    <span>Reviewed by {{ alert.reviewedBy }}</span>
+                </div>
+
+                <div class="detail-item" *ngIf="alert.escalatedAt">
+                    <mat-icon>warning</mat-icon>
+                    <span>Escalated {{ alert.escalatedAt | date:'short' }}</span>
+                </div>
+            </div>
+
+            <!-- Review Notes -->
+            <div class="review-notes" *ngIf="alert.reviewNotes">
+                <h4>Review Notes:</h4>
+                <p>{{ alert.reviewNotes }}</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button mat-raised-button color="primary" *ngIf="alert.status === AlertStatus.PENDING"
+                    (click)="markAsReviewed(alert)" class="action-btn">
+                    <mat-icon>done</mat-icon>
+                    Mark Reviewed
+                </button>
+
+                <button mat-raised-button color="warn" *ngIf="alert.status !== AlertStatus.ESCALATED"
+                    (click)="escalateAlert(alert)" class="action-btn">
+                    <mat-icon>report_problem</mat-icon>
+                    Escalate
+                </button>
+
+                <button mat-stroked-button color="accent" class="action-btn">
+                    <mat-icon>visibility</mat-icon>
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && (alerts$ | async)?.length === 0">
+        <mat-icon class="empty-icon">inbox</mat-icon>
+        <h3>No alerts found</h3>
+        <p>There are no alerts matching your current filter criteria.</p>
+    </div>
+</div>
