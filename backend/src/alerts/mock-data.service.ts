@@ -45,14 +45,14 @@ export class MockDataService {
         patientId: 'P003',
         patientName: 'Robert Wilson',
         ecgData: 'ECG_DATA_SAMPLE_3',
-        status: AlertStatus.ESCALATED,
+        status: AlertStatus.PENDING,
         severity: AlertSeverity.CRITICAL,
         alertMessage: 'Potential heart attack - ST elevation detected',
         createdAt: new Date('2024-01-15T10:45:00Z'),
-        updatedAt: new Date('2024-01-15T11:00:00Z'),
-        escalatedAt: new Date('2024-01-15T11:00:00Z'),
-        reviewedBy: 'Dr. Smith',
-        reviewNotes: 'URGENT: Patient contacted, ambulance dispatched'
+        updatedAt: new Date('2024-01-15T10:45:00Z'),
+        escalatedAt: null,
+        reviewedBy: null,
+        reviewNotes: null
       },
       {
         id: '4',
@@ -101,14 +101,14 @@ export class MockDataService {
         patientId: 'P007',
         patientName: 'Michael Brown',
         ecgData: 'ECG_DATA_SAMPLE_7',
-        status: AlertStatus.ESCALATED,
+        status: AlertStatus.PENDING,
         severity: AlertSeverity.HIGH,
         alertMessage: 'Ventricular tachycardia episode',
         createdAt: new Date('2024-01-15T14:15:00Z'),
-        updatedAt: new Date('2024-01-15T14:30:00Z'),
-        escalatedAt: new Date('2024-01-15T14:30:00Z'),
-        reviewedBy: 'Dr. Wilson',
-        reviewNotes: 'Emergency intervention required'
+        updatedAt: new Date('2024-01-15T14:15:00Z'),
+        escalatedAt: null,
+        reviewedBy: null,
+        reviewNotes: null
       },
       {
         id: '8',
@@ -171,12 +171,12 @@ export class MockDataService {
         patientId: 'P012',
         patientName: 'Amanda White',
         ecgData: 'ECG_DATA_SAMPLE_12',
-        status: AlertStatus.ESCALATED,
+        status: AlertStatus.REVIEWED,
         severity: AlertSeverity.MEDIUM,
         alertMessage: 'Prolonged QT interval observed',
         createdAt: new Date('2024-01-15T19:15:00Z'),
         updatedAt: new Date('2024-01-15T19:45:00Z'),
-        escalatedAt: new Date('2024-01-15T19:45:00Z'),
+        escalatedAt: null,
         reviewedBy: 'Dr. Lewis',
         reviewNotes: 'Medication review required'
       },
@@ -241,14 +241,14 @@ export class MockDataService {
         patientId: 'P017',
         patientName: 'Ryan King',
         ecgData: 'ECG_DATA_SAMPLE_17',
-        status: AlertStatus.ESCALATED,
+        status: AlertStatus.PENDING,
         severity: AlertSeverity.HIGH,
         alertMessage: 'Mobitz Type II second-degree AV block',
         createdAt: new Date('2024-01-16T09:30:00Z'),
-        updatedAt: new Date('2024-01-16T10:00:00Z'),
-        escalatedAt: new Date('2024-01-16T10:00:00Z'),
-        reviewedBy: 'Dr. Green',
-        reviewNotes: 'Pacemaker evaluation needed'
+        updatedAt: new Date('2024-01-16T09:30:00Z'),
+        escalatedAt: null,
+        reviewedBy: null,
+        reviewNotes: null
       },
       {
         id: '18',
@@ -347,10 +347,10 @@ export class MockDataService {
       updatedAt: new Date()
     };
 
-    // Handle escalation timestamp
-    if (updateData.status === AlertStatus.ESCALATED && !updatedAlert.escalatedAt) {
-      updatedAlert.escalatedAt = new Date();
-    }
+    // TODO: Implement escalation timestamp handling for interviewee
+    // if (updateData.status === AlertStatus.ESCALATED && !updatedAlert.escalatedAt) {
+    //   updatedAlert.escalatedAt = new Date();
+    // }
 
     this.alerts[alertIndex] = updatedAlert;
     return updatedAlert;

@@ -27,10 +27,19 @@ Discuss trade-offs, scalability, security, and HIPAA compliance.
 
 ## Case Study
 
-You are tasked with creating a feature that allows doctors to:
-- View a list of patient ECG alerts (status: pending, reviewed, escalated)
-- Mark an alert as reviewed
-- The system must notify a monitoring dashboard if a high-risk alert is escalated
+### Existing Features (Already Implemented)
+- View a list of patient ECG alerts with different statuses (pending, reviewed)
+- Mark an alert as revie mwed with doctor notes
+- Filter alerts by status
+- Mock data service with 20 realistic ECG alerts (no escalated alerts initially)
+
+### Interview Task: Implement Alert Escalation
+**Your task:** Add the missing escalation feature that allows doctors to:
+- **Escalate high-risk alerts** by clicking an "Escalate" button
+- **Update alert status** from pending/reviewed to escalated
+- **Track escalation timestamp** when alerts are escalated
+
+The escalation functionality has been intentionally removed for you to implement during the interview.
 
 ### Technical Stack
 - **Frontend:** Angular
@@ -40,11 +49,15 @@ You are tasked with creating a feature that allows doctors to:
 
 ## Candidate Notes
 
-You will walk through your thought process while implementing:
+The project includes a working healthcare alert management system. During the interview, you will:
 
-1. A backend API in NestJS to manage ECG alerts with mock data
-2. A frontend Angular component to list and update alert status
-3. A containerized deployment plan using Docker Compose
+1. **Review the existing codebase** and understand the architecture
+2. **Implement the missing escalation feature** including:
+   - Backend API endpoint (`PATCH /api/alerts/:id/escalate`)
+   - Frontend service method (`escalateAlert`)
+   - UI button and click handler
+3. **Test your implementation** using the provided development environment
+4. **Discuss** your approach, trade-offs, and potential improvements
 
 Feel free to ask clarifying questions.
 

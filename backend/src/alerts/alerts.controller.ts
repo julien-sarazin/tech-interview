@@ -1,17 +1,17 @@
 import {
-    Body,
-    Controller,
-    Delete,
-    Get,
-    HttpCode,
-    HttpStatus,
-    Param,
-    Patch,
-    Post,
-    Put,
-    Query,
-    UsePipes,
-    ValidationPipe
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  UsePipes,
+  ValidationPipe
 } from '@nestjs/common';
 import { AlertsService } from './alerts.service';
 import { AlertResponseDto } from './dto/alert-response.dto';
@@ -68,12 +68,13 @@ export class AlertsController {
     });
   }
 
-  @Patch(':id/escalate')
-  async escalateAlert(@Param('id') id: string): Promise<AlertResponseDto> {
-    return this.alertsService.update(id, {
-      status: AlertStatus.ESCALATED,
-    });
-  }
+  // TODO: Implement escalate endpoint for interviewee
+  // @Patch(':id/escalate')
+  // async escalateAlert(@Param('id') id: string): Promise<AlertResponseDto> {
+  //   return this.alertsService.update(id, {
+  //     status: AlertStatus.ESCALATED,
+  //   });
+  // }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)

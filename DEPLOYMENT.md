@@ -302,8 +302,10 @@ docker-compose logs --since="1h" backend
 - `POST /api/alerts` - Create new alert
 - `PUT /api/alerts/:id` - Update alert
 - `PATCH /api/alerts/:id/review` - Mark as reviewed
-- `PATCH /api/alerts/:id/escalate` - Escalate alert
 - `DELETE /api/alerts/:id` - Delete alert
+
+### Interview Task
+- `PATCH /api/alerts/:id/escalate` - **TO BE IMPLEMENTED** by candidate
 
 ### Utility Endpoints
 - `GET /api/health` - System health

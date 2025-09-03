@@ -75,12 +75,13 @@ export class AlertsComponent implements OnInit {
     });
   }
 
-  escalateAlert(alert: Alert): void {
-    this.alertService.escalateAlert(alert.id).subscribe({
-      next: () => this.showSuccess('Alert escalated successfully'),
-      error: () => this.showError('Failed to escalate alert')
-    });
-  }
+  // TODO: Implement escalateAlert method for interviewee
+  // escalateAlert(alert: Alert): void {
+  //   this.alertService.escalateAlert(alert.id).subscribe({
+  //     next: () => this.showSuccess('Alert escalated successfully'),
+  //     error: () => this.showError('Failed to escalate alert')
+  //   });
+  // }
 
   getSeverityIcon(severity: AlertSeverity): string {
     switch (severity) {

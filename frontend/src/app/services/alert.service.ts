@@ -60,11 +60,12 @@ export class AlertService {
     );
   }
 
-  escalateAlert(id: string): Observable<Alert> {
-    return this.http.patch<Alert>(`${this.apiUrl}/${id}/escalate`, {}).pipe(
-      tap(() => this.refreshAlerts())
-    );
-  }
+  // TODO: Implement escalateAlert method for interviewee
+  // escalateAlert(id: string): Observable<Alert> {
+  //   return this.http.patch<Alert>(`${this.apiUrl}/${id}/escalate`, {}).pipe(
+  //     tap(() => this.refreshAlerts())
+  //   );
+  // }
 
   deleteAlert(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(

@@ -89,45 +89,46 @@ export class AlertsService {
       this.logger.log(`Alert ${alert.id} reviewed by ${reviewedBy}`);
     }
 
-    // Handle transition to escalated
-    if (newStatus === AlertStatus.ESCALATED) {
-      alert.escalatedAt = new Date();
-      
-      // Notify monitoring dashboard for high-risk escalated alerts
-      if (alert.severity === AlertSeverity.HIGH || alert.severity === AlertSeverity.CRITICAL) {
-        await this.notifyMonitoringDashboard(alert);
-      }
-      
-      this.logger.warn(`Alert ${alert.id} escalated - Patient: ${alert.patientName}, Severity: ${alert.severity}`);
-    }
+    // TODO: Implement escalation handling for interviewee
+    // if (newStatus === AlertStatus.ESCALATED) {
+    //   alert.escalatedAt = new Date();
+    //   
+    //   // Notify monitoring dashboard for high-risk escalated alerts
+    //   if (alert.severity === AlertSeverity.HIGH || alert.severity === AlertSeverity.CRITICAL) {
+    //     await this.notifyMonitoringDashboard(alert);
+    //   }
+    //   
+    //   this.logger.warn(`Alert ${alert.id} escalated - Patient: ${alert.patientName}, Severity: ${alert.severity}`);
+    // }
   }
 
-  private async notifyMonitoringDashboard(alert: Alert): Promise<void> {
-    // In a real implementation, this would send to a monitoring system
-    // For now, we'll log and simulate the notification
-    const notification = {
-      type: 'HIGH_RISK_ESCALATION',
-      alertId: alert.id,
-      patientId: alert.patientId,
-      patientName: alert.patientName,
-      severity: alert.severity,
-      message: alert.alertMessage,
-      timestamp: new Date().toISOString(),
-    };
-
-    this.logger.warn(`MONITORING DASHBOARD NOTIFICATION: ${JSON.stringify(notification)}`);
-
-    // Here you would typically:
-    // 1. Send to external monitoring system (e.g., PagerDuty, Slack)
-    // 2. Publish to message queue for real-time dashboard updates
-    // 3. Trigger automated workflows for critical alerts
-    // 4. Update metrics in Prometheus for alerting rules
-
-    // Simulate async notification
-    setTimeout(() => {
-      this.logger.log(`Monitoring dashboard notified for alert ${alert.id}`);
-    }, 100);
-  }
+  // TODO: Implement monitoring dashboard notification for interviewee
+  // private async notifyMonitoringDashboard(alert: Alert): Promise<void> {
+  //   // In a real implementation, this would send to a monitoring system
+  //   // For now, we'll log and simulate the notification
+  //   const notification = {
+  //     type: 'HIGH_RISK_ESCALATION',
+  //     alertId: alert.id,
+  //     patientId: alert.patientId,
+  //     patientName: alert.patientName,
+  //     severity: alert.severity,
+  //     message: alert.alertMessage,
+  //     timestamp: new Date().toISOString(),
+  //   };
+  //
+  //   this.logger.warn(`MONITORING DASHBOARD NOTIFICATION: ${JSON.stringify(notification)}`);
+  //
+  //   // Here you would typically:
+  //   // 1. Send to external monitoring system (e.g., PagerDuty, Slack)
+  //   // 2. Publish to message queue for real-time dashboard updates
+  //   // 3. Trigger automated workflows for critical alerts
+  //   // 4. Update metrics in Prometheus for alerting rules
+  //
+  //   // Simulate async notification
+  //   setTimeout(() => {
+  //     this.logger.log(`Monitoring dashboard notified for alert ${alert.id}`);
+  //   }, 100);
+  // }
 
   private mapToResponseDto(alert: Alert): AlertResponseDto {
     const isHighRisk = alert.severity === AlertSeverity.HIGH || alert.severity === AlertSeverity.CRITICAL;
