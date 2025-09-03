@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: healthcare-backend-compose
+    ports:
+      - "9009:9009"
+    environment:
+      NODE_ENV: development
+      PORT: 9009
+      FRONTEND_URL: http://localhost:9200
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run start:dev
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: healthcare-frontend-compose
+    ports:
+      - "9200:80"
+    environment:
+      API_URL: http://localhost:9009/api
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src
